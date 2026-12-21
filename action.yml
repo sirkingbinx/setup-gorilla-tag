@@ -11,7 +11,11 @@ runs:
         set -euo pipefail
         mkdir -p Libs
         gh release download --repo sirkingbinx/gtci --pattern "Stripped.zip" --output Stripped.zip
-        tar -xf Stripped.zip -C Libs
+    - name: Extract assemblies
+      uses: ihiroky/extract-action@v1
+      with:
+        file_path: Stripped.zip
+        extract_dir: ./Libs
     - name: Download latest BepInEx release
       shell: bash
       env:
