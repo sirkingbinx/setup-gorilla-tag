@@ -11,7 +11,7 @@ runs:
         set -euo pipefail
         mkdir -p Libs
         gh release download --repo sirkingbinx/gtci --pattern "Stripped.zip" --output Stripped.zip
-        unzip -o Stripped.zip -d Libs
+        tar -xf Stripped.zip -C Libs
     - name: Download latest BepInEx release
       shell: bash
       env:
